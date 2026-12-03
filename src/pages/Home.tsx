@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import {
   ArrowRight,
@@ -24,6 +24,8 @@ import { BentoGrid, type BentoItem } from "@/components/ui/bento-grid";
 import { MediaDetailModal } from "@/components/ui/MediaDetailModal";
 import InteractiveBentoGallery, { GalleryCover, type BentoGalleryItem } from "@/components/ui/interactive-bento-gallery";
 import ResponsiveHeroBanner from "@/components/ui/responsive-hero-banner";
+import GlassFolder from "@/components/ui/glass-folder-cards";
+import { PhotoCategoryGallery } from "@/components/ui/photo-category-gallery";
 import { ParallaxComponent } from "@/components/ui/parallax-scrolling";
 import { useCompanies } from "@/lib/companies";
 import { usePublicSectionRoute } from "@/lib/section-navigation";
@@ -171,6 +173,22 @@ function PortfolioCard({ media, onOpen, featured = false }: { media: Media; onOp
   );
 }
 
+type PhotoFolder = { category: string; items: Media[]; photoCount: number };
+
+const coverOf = (item: Media) => item.thumbnailUrl || item.galleryUrls?.[0] || undefined;
+
+/** Folder width follows the viewport so a folder never overflows a phone screen. */
+function useFolderWidth() {
+  const measure = () => (typeof window === "undefined" ? 320 : Math.max(260, Math.min(320, window.innerWidth - 56)));
+  const [width, setWidth] = useState(measure);
+  useEffect(() => {
+    const onResize = () => setWidth(measure());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return width;
+}
+
 function SectionIntro({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -184,7 +202,8 @@ function SectionIntro({ eyebrow, title, text }: { eyebrow: string; title: string
 }
 
 export default function Home() {
-  const [filter, setFilter] = useState("All");
+  const [galleryCategory, setGalleryCategory] = useState<string | null>(null);
+  const folderWidth = useFolderWidth();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalItems, setModalItems] = useState<Media[]>([]);
   const [modalIndex, setModalIndex] = useState(0);
@@ -198,14 +217,34 @@ export default function Home() {
 
   useEffect(() => { applySeo(settings); }, [settings]);
 
-  const filters = ["All", ...portfolioCategories.map((category) => category.name)];
-  const filtered = useMemo(() => {
-    if (filter === "All") return media;
-    const term = filter.toLowerCase();
-    return media.filter((item) => item.category?.toLowerCase() === term);
-  }, [filter, media]);
+  const videoMedia = useMemo(() => media.filter((item) => item.type === "video"), [media]);
+  const photoFolders = useMemo<PhotoFolder[]>(() => {
+    const order = portfolioCategories.map((category) => category.name.toLowerCase());
+    const groups = new Map<string, Media[]>();
+    for (const item of media) {
+      if (item.type === "video") continue;
+      const name = item.category?.trim() || "Other";
+      groups.set(name, [...(groups.get(name) ?? []), item]);
+    }
+    const rank = (name: string) => {
+      const at = order.indexOf(name.toLowerCase());
+      return at === -1 ? order.length : at;
+    };
+    return [...groups.entries()]
+      .sort(([a], [b]) => rank(a) - rank(b))
+      .map(([category, items]) => ({
+        category,
+        items,
+        photoCount: items.reduce((total, item) => total + (item.galleryUrls?.length || 1), 0),
+      }));
+  }, [media, portfolioCategories]);
+  const galleryItems = useMemo(
+    () => photoFolders.find((folder) => folder.category === galleryCategory)?.items ?? EMPTY_MEDIA,
+    [photoFolders, galleryCategory],
+  );
   const selectedMedia = useMemo(() => media.filter((item) => item.featured).slice(0, 4), [media]);
-  const filteredBentoItems = useMemo(() => toBentoGalleryItems(filtered), [filtered]);
+  const videoBentoItems = useMemo(() => toBentoGalleryItems(videoMedia), [videoMedia]);
+  const closeGallery = useCallback(() => setGalleryCategory(null), []);
 
   const openMedia = (items: Media[], index: number) => {
     setModalItems(items);
@@ -214,8 +253,8 @@ export default function Home() {
   };
 
   const openBentoMedia = (item: BentoGalleryItem) => {
-    const index = filtered.findIndex((mediaItem) => mediaItem.id === item.id);
-    openMedia(filtered, Math.max(index, 0));
+    const index = videoMedia.findIndex((mediaItem) => mediaItem.id === item.id);
+    openMedia(videoMedia, Math.max(index, 0));
   };
 
   return (
@@ -266,36 +305,64 @@ export default function Home() {
             <div className="mb-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <p className="section-label mb-4">Portfolio</p>
-                <h2 className="mb-6 max-w-2xl font-display text-4xl font-light leading-tight text-white md:text-6xl">Different formats.<br /><span className="text-white/60">The same attention to detail.</span></h2>
-                <div className="flex min-w-0 flex-wrap gap-2" role="group" aria-label="Filter portfolio">
-                  {filters.map((item) => (
-                    <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={`min-h-11 max-w-full rounded-full border px-4 py-2 text-sm transition-colors ${filter === item ? "border-white bg-white text-[#101212]" : "border-white/15 bg-transparent text-white/70 hover:border-white/30 hover:text-white"}`}>{item}</button>
-                  ))}
-                </div>
+                <h2 className="max-w-2xl font-display text-4xl font-light leading-tight text-white md:text-6xl">Different formats.<br /><span className="text-white/60">The same attention to detail.</span></h2>
               </div>
+              <p className="max-w-sm text-sm leading-7 text-white/52">Photo work is filed by category. Open a folder to walk through the full collection.</p>
             </div>
             {mediaQuery.isLoading ? (
-              <div className="portfolio-grid" aria-label="Loading portfolio">
-                {Array.from({ length: 8 }).map((_, index) => (
-                  <div key={index} className="aspect-[4/3] animate-pulse rounded-2xl bg-white/5" />
+              <div className="mt-12 grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-2 xl:grid-cols-3" aria-label="Loading portfolio">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <div key={index} className="aspect-[340/326] w-[min(320px,100%)] animate-pulse rounded-[1.5rem] bg-white/5" />
                 ))}
               </div>
             ) : mediaQuery.isError ? (
               <div className="border border-red-400/20 bg-red-400/5 px-6 py-14 text-center">
                 <p className="text-sm text-red-200/70">Portfolio content could not be loaded. Please try again shortly.</p>
               </div>
-            ) : filteredBentoItems.length > 0 ? (
-              <InteractiveBentoGallery
-                key={filter}
-                mediaItems={filteredBentoItems}
-                title={filter === "All" ? "The complete collection" : filter}
-                description="A closer look at the people, places, and brands behind the work."
-                onItemOpen={openBentoMedia}
-              />
             ) : (
-              <div className="border border-white/10 bg-[#0d1212] px-6 py-14 text-center">
-                <p className="text-sm text-white/45">No published work is available for this category.</p>
-              </div>
+              <>
+                {photoFolders.length > 0 && (
+                  <div className="mt-8">
+                    <div className="grid grid-cols-1 items-end justify-items-center gap-x-10 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+                      {photoFolders.map((folder, index) => (
+                        <GlassFolder
+                          key={`${folder.category}-${folder.items.length}`}
+                          label={folder.category}
+                          meta={`${folder.items.length} ${folder.items.length === 1 ? "project" : "projects"} · ${folder.photoCount} photos`}
+                          tone="dark"
+                          cover={coverOf(folder.items[0])}
+                          image={coverOf(folder.items[1] ?? folder.items[0])}
+                          files={folder.items.slice(-4).map((item) => ({
+                            name: item.title,
+                            meta: `${item.galleryUrls?.length || 1} photos`,
+                            image: coverOf(item),
+                          }))}
+                          action="none"
+                          open={false}
+                          onOpenChange={(next) => { if (next) setGalleryCategory(folder.category); }}
+                          width={folderWidth}
+                          appearDelay={index * 120}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {videoBentoItems.length > 0 && (
+                  <div className="mt-16">
+                    <InteractiveBentoGallery
+                      mediaItems={videoBentoItems}
+                      title="Films & motion"
+                      description="Cinematic edits, events, and brand films."
+                      onItemOpen={openBentoMedia}
+                    />
+                  </div>
+                )}
+                {photoFolders.length === 0 && videoBentoItems.length === 0 && (
+                  <div className="border border-white/10 bg-[#0d1212] px-6 py-14 text-center">
+                    <p className="text-sm text-white/45">No published work is available yet.</p>
+                  </div>
+                )}
+              </>
             )}
           </section>
 
@@ -410,6 +477,13 @@ export default function Home() {
       </main>
 
       <Footer />
+      <PhotoCategoryGallery
+        category={galleryCategory}
+        items={galleryItems}
+        location={settings.location}
+        onClose={closeGallery}
+        onOpenItem={(index) => openMedia(galleryItems, index)}
+      />
       <MediaDetailModal items={modalItems} initialIndex={modalIndex} open={modalOpen} onClose={() => setModalOpen(false)} />
     </ParallaxComponent>
     </MotionConfig>
