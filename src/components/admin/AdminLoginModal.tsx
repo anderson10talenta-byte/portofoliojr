@@ -32,7 +32,7 @@ export function AdminLoginModal({ open, onClose }: AdminLoginModalProps) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Unable to sign in");
       setCachedAdminState(true);
-      onClose(); window.location.href = "/admin";
+      window.location.assign("/admin");
     } catch (error) {
       toast({ title: configured ? "Login failed" : "Setup failed", description: error instanceof Error ? error.message : "Please try again", variant: "destructive" });
     } finally { setLoading(false); }

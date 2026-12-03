@@ -13,7 +13,7 @@ const publicDir = process.env.PUBLIC_DIR
   : path.join(__dirname, "dist", "public");
 const uploadDir = path.join(__dirname, "public", "uploads");
 const port = Number(process.env.PORT || 4173);
-const sessions = new Set();
+const sessions = new Map();
 const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
 const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
 const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -99,6 +99,9 @@ function projectFromRow(row) {
 }
 
 function mediaFromRow(row) {
+  const socialMetrics = Object.fromEntries(["views", "likes", "comments", "saves"]
+    .filter((key) => row[`social_${key}`] != null)
+    .map((key) => [key, Number(row[`social_${key}`])]));
   return {
     id: publicId(row.id),
     projectId: row.project_id ? publicId(row.project_id) : null,
@@ -108,6 +111,7 @@ function mediaFromRow(row) {
     galleryUrls: toArray(row.gallery_urls),
     title: row.title,
     description: row.description,
+    socialMetrics: Object.keys(socialMetrics).length ? socialMetrics : null,
     category: row.category,
     featured: row.featured === true,
     createdAt: dateValue(row.created_at)
@@ -204,8 +208,9 @@ async function writeContent(content) {
       for (const item of (content.media || []).map(publicMedia)) {
         await client.query(
           `insert into public.media
-            (id, project_id, type, url, thumbnail_url, gallery_urls, title, description, category, featured, created_at)
-           values ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9, $10, $11)`,
+            (id, project_id, type, url, thumbnail_url, gallery_urls, title, description, category, featured, created_at,
+             social_views, social_likes, social_comments, social_saves)
+           values ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
           [
             String(item.id),
             item.projectId == null ? null : String(item.projectId),
@@ -217,7 +222,11 @@ async function writeContent(content) {
             item.description,
             item.category,
             item.featured === true,
-            item.createdAt || new Date().toISOString()
+            item.createdAt || new Date().toISOString(),
+            item.socialMetrics?.views ?? null,
+            item.socialMetrics?.likes ?? null,
+            item.socialMetrics?.comments ?? null,
+            item.socialMetrics?.saves ?? null
           ]
         );
       }
@@ -269,27 +278,30 @@ function getCookie(req, name) {
 }
 
 async function createAdminSession(token) {
-  sessions.add(token);
+  const seconds = Math.max(300, Math.floor((Number.isFinite(adminSessionHours) ? adminSessionHours : 2) * 3600));
   if (pool) {
     await pool.query(
       `insert into public.admin_sessions (token, expires_at)
-       values ($1, now() + ($2::text || ' hours')::interval)
+       values ($1, now() + ($2::text || ' seconds')::interval)
        on conflict (token) do update set expires_at = excluded.expires_at`,
-      [token, Number.isFinite(adminSessionHours) ? adminSessionHours : 2]
+      [token, seconds]
     );
-  }
+  } else sessions.set(token, Date.now() + seconds * 1000);
 }
 
 async function hasAdminSession(token) {
   if (!token) return false;
-  if (sessions.has(token)) return true;
-  if (!pool) return false;
+  if (!pool) {
+    const expires = sessions.get(token);
+    if (expires && expires > Date.now()) return true;
+    sessions.delete(token);
+    return false;
+  }
 
   const result = await pool.query(
     "select token from public.admin_sessions where token = $1 and expires_at > now()",
     [token]
   );
-  if (result.rowCount > 0) sessions.add(token);
   return result.rowCount > 0;
 }
 
@@ -307,6 +319,7 @@ async function isAdmin(req, content) {
 function credentialsMatch(content, email, password) {
   const expectedPassword = process.env.ADMIN_PASSWORD || content.settings.adminPassword;
   const expectedEmail = process.env.ADMIN_EMAIL || content.settings.adminEmail;
+  if (!expectedPassword || !password) return false;
   if (password !== expectedPassword) return false;
   if (!expectedEmail) return true;
   return String(email || "").trim().toLowerCase() === String(expectedEmail).trim().toLowerCase();
@@ -423,6 +436,24 @@ function storedType(type = "") {
   return type;
 }
 
+function validateSocialMetrics(value, type) {
+  if (value == null) return { value: null };
+  const keys = ["views", "likes", "comments", "saves"];
+  if (type !== "video" || typeof value !== "object" || Array.isArray(value) ||
+      Object.keys(value).some((key) => !keys.includes(key))) {
+    return { error: "Social metrics must be a video-only object containing views, likes, comments and saves." };
+  }
+  const metrics = {};
+  for (const key of keys) {
+    if (value[key] == null) continue;
+    if (!Number.isSafeInteger(value[key]) || value[key] < 0) {
+      return { error: "Social metrics must be non-negative whole numbers up to 9007199254740991." };
+    }
+    metrics[key] = value[key];
+  }
+  return { value: Object.keys(metrics).length ? metrics : null };
+}
+
 function publicMedia(item) {
   const type = normalizeType(item.type);
   return {
@@ -432,6 +463,7 @@ function publicMedia(item) {
     type,
     thumbnailUrl: item.thumbnailUrl || null,
     description: item.description || null,
+    socialMetrics: validateSocialMetrics(item.socialMetrics, type).value ?? null,
     category: item.category || null,
     projectId: item.projectId ?? null
   };
@@ -527,8 +559,42 @@ async function saveUpload(req) {
 export async function router(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const { pathname } = url;
+  if (pathname.startsWith("/api/admin/")) res.setHeader("cache-control", "private, no-store");
 
   try {
+    const ownerMediaMatch = pathname.match(/^\/api\/admin\/media\/([^/]+)\/access$/);
+    if (ownerMediaMatch && req.method === "GET") {
+      res.setHeader("cache-control", "private, no-store");
+      const content = await requireAdmin(req, res);
+      if (!content) return;
+      const item = (content.media || []).find((entry) => String(entry.id) === ownerMediaMatch[1]);
+      if (!item) return send(res, 404, { error: "Media not found" });
+      const asset = url.searchParams.get("asset") || "original";
+      let source;
+      if (asset === "original") source = item.url;
+      else if (asset === "thumbnail") source = item.thumbnailUrl;
+      else if (asset === "gallery") {
+        const index = url.searchParams.get("index") || "";
+        if (!/^\d+$/.test(index)) return send(res, 400, { error: "Invalid gallery index" });
+        source = toArray(item.galleryUrls)[Number(index)];
+      } else return send(res, 400, { error: "Invalid asset" });
+      if (!source) return send(res, 404, { error: "Asset not found" });
+      let sourceUrl;
+      try { sourceUrl = new URL(source, "http://local.invalid"); }
+      catch { return send(res, 400, { error: "Invalid media URL" }); }
+      if (!["http:", "https:"].includes(sourceUrl.protocol)) return send(res, 400, { error: "Invalid media URL" });
+      let downloadUrl = null;
+      if (supabaseUrl && sourceUrl.origin === new URL(supabaseUrl).origin &&
+          sourceUrl.pathname.startsWith(`/storage/v1/object/public/${supabaseStorageBucket}/`)) {
+        const filename = (item.title || "portfolio-media").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 100) + path.extname(sourceUrl.pathname);
+        const download = new URL(sourceUrl);
+        download.searchParams.set("download", filename);
+        downloadUrl = download.href;
+      }
+      send(res, 200, { url: source, downloadUrl });
+      return;
+    }
+
     if (req.method === "GET" && pathname === "/api/site") {
       const content = await readContent();
       const safeSettings = publicSettings(content);
@@ -618,12 +684,14 @@ export async function router(req, res) {
     }
 
     if (req.method === "POST" && pathname === "/api/admin/setup") {
+      const content = await readContent();
+      if (content.settings.adminPassword || process.env.ADMIN_PASSWORD) return send(res, 409, { error: "Admin account is already configured" });
+      if (productionMode) return send(res, 403, { error: "Configure the owner account through server environment settings" });
       const { email, password } = await readJson(req);
       if (!password || password.length < 8) {
         send(res, 400, { error: "Password must be at least 8 characters" });
         return;
       }
-      const content = await readContent();
       content.settings.adminEmail = email;
       content.settings.adminPassword = password;
       await writeContent(content);
@@ -679,13 +747,16 @@ export async function router(req, res) {
       const content = await requireAdmin(req, res);
       if (!content) return;
       const body = await readJson(req);
+      const metrics = validateSocialMetrics(body.socialMetrics, storedType(body.type));
+      if (metrics.error) return send(res, 400, { error: metrics.error });
       const item = {
         id: getNextNumberId(content.media),
         featured: false,
         galleryUrls: [],
         createdAt: new Date().toISOString(),
         ...body,
-        type: storedType(body.type)
+        type: storedType(body.type),
+        socialMetrics: metrics.value
       };
       content.media.unshift(item);
       await writeContent(content);
@@ -700,7 +771,13 @@ export async function router(req, res) {
       const index = content.media.findIndex((item) => String(item.id) === mediaMatch[1]);
       if (index === -1) return send(res, 404, { error: "Media not found" });
       const body = await readJson(req);
-      content.media[index] = { ...content.media[index], ...body, type: body.type ? storedType(body.type) : content.media[index].type };
+      const type = body.type ? storedType(body.type) : content.media[index].type;
+      const metrics = validateSocialMetrics(
+        Object.hasOwn(body, "socialMetrics") ? body.socialMetrics : (type === "video" ? content.media[index].socialMetrics : null),
+        type
+      );
+      if (metrics.error) return send(res, 400, { error: metrics.error });
+      content.media[index] = { ...content.media[index], ...body, type, socialMetrics: metrics.value };
       await writeContent(content);
       send(res, 200, publicMedia(content.media[index]));
       return;

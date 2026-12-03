@@ -1,6 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Outfit:wght@300;400;500;700;900&family=Instrument+Serif:ital@0;1&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "lenis/dist/lenis.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -8,6 +9,7 @@
 @theme inline {
   --font-sans: 'DM Sans', sans-serif;
   --font-display: 'Outfit', sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -87,12 +89,10 @@
   
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
   }
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    overflow-x: hidden;
   }
 
   ::selection {
@@ -117,6 +117,81 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     @apply tracking-tight;
+  }
+}
+
+.portfolio-page {
+  --portfolio-accent: #d4a454;
+  overflow-x: clip;
+}
+.portfolio-page main, .portfolio-page section, .portfolio-page .grid > * {
+  min-width: 0;
+}
+.portfolio-page :is(h1, h2, h3, h4, p) {
+  overflow-wrap: anywhere;
+}
+.hero-banner { min-height: max(820px, 100svh); }
+.hero-banner-title {
+  font-size: clamp(3.25rem, 7.6vw, 7.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.hero-banner-title > span { letter-spacing: -0.025em; }
+@keyframes heroFadeSlideIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-enter { animation: heroFadeSlideIn 700ms both cubic-bezier(.2,.7,.2,1); }
+html.lenis, html.lenis body { scroll-behavior: auto; }
+@media (max-width: 639px) {
+  .hero-banner { min-height: max(760px, 100svh); }
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 1.25rem;
+  width: 100%;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+}
+.portfolio-page :is(a, button):focus-visible,
+.portfolio-dialog :is(a, button):focus-visible {
+  outline: 2px solid #d4a454;
+  outline-offset: 4px;
+}
+.portfolio-dialog { overflow-wrap: anywhere; }
+.portfolio-dialog :is(img, video, iframe) { max-width: 100%; }
+/* Preserve intrinsic video proportions even when the viewport height is the limiting size. */
+.portfolio-native-video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 65dvh;
+  margin-inline: auto;
+}
+.portfolio-short-video {
+  display: block;
+  width: min(100%, calc(65dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+.portfolio-page :is(img, video), [data-protected-media] {
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .portfolio-page *, .portfolio-dialog * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

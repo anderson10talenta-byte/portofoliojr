@@ -28,6 +28,9 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { usePortfolioCategories } from "@/lib/categories";
 import { ConfirmActionDialog } from "@/components/admin/ConfirmActionDialog";
+import { OwnerMediaActions } from "@/components/admin/OwnerMediaActions";
+import { SocialMetricsFields } from "@/components/admin/SocialMetricsFields";
+import { parseSocialMetrics, socialMetricsDraft } from "@/lib/social-metrics";
 
 const MAX_GALLERY_IMAGES = 6;
 
@@ -217,6 +220,9 @@ export function MediaManager({ type }: MediaManagerProps) {
 
   // Gallery upload (photo/design)
   const [galleryUrls, setGalleryUrls] = useState<string[]>([]);
+  const [metricsEnabled, setMetricsEnabled] = useState(false);
+  const [metricsDraft, setMetricsDraft] = useState(() => socialMetricsDraft());
+  const [metricsError, setMetricsError] = useState("");
 
   // Bulk upload
   const [isBulkDialogOpen, setIsBulkDialogOpen] = useState(false);
@@ -313,6 +319,9 @@ export function MediaManager({ type }: MediaManagerProps) {
   };
 
   const resetUploadState = () => {
+    setMetricsEnabled(false);
+    setMetricsDraft(socialMetricsDraft());
+    setMetricsError("");
     setUploadedFileUrl("");
     setUploadedFileName("");
     setUploadedThumbnailUrl("");
@@ -334,6 +343,9 @@ export function MediaManager({ type }: MediaManagerProps) {
   };
 
   const openEdit = (media: any) => {
+    setMetricsEnabled(type === "video" && Boolean(media.socialMetrics));
+    setMetricsDraft(socialMetricsDraft(media.socialMetrics));
+    setMetricsError("");
     setEditingId(media.id);
     reset({
       title: media.title,
@@ -489,6 +501,23 @@ export function MediaManager({ type }: MediaManagerProps) {
   });
 
   /* ── Submit handlers ── */
+  const readMetrics = () => {
+    try {
+      const socialMetrics = type === "video" && metricsEnabled ? parseSocialMetrics(metricsDraft) : null;
+      setMetricsError("");
+      return { socialMetrics };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Please check the performance counts.";
+      setMetricsError(message);
+      toast({ title: "Check social media metrics", description: message, variant: "destructive" });
+      return null;
+    }
+  };
+  const metricsFields = type === "video" ? (
+    <SocialMetricsFields enabled={metricsEnabled} onEnabledChange={(value) => { setMetricsEnabled(value); setMetricsError(""); }}
+      value={metricsDraft} onChange={(value) => { setMetricsDraft(value); setMetricsError(""); }} error={metricsError} />
+  ) : null;
+
   const handleUploadSubmit = () => {
     const coverUrl = isGalleryType ? galleryUrls[0] : uploadedFileUrl;
     if (!coverUrl) {
@@ -499,6 +528,8 @@ export function MediaManager({ type }: MediaManagerProps) {
       toast({ title: "Please enter a title", variant: "destructive" });
       return;
     }
+    const metrics = readMetrics();
+    if (!metrics) return;
     createMedia(
       {
         data: {
@@ -509,6 +540,7 @@ export function MediaManager({ type }: MediaManagerProps) {
           type,
           category: uploadCategory || undefined,
           description: uploadDescription || undefined,
+          ...metrics,
           featured: uploadFeatured,
           projectId: uploadProjectId ?? undefined,
         },
@@ -527,8 +559,11 @@ export function MediaManager({ type }: MediaManagerProps) {
   };
 
   const onUrlSubmit = (data: UrlFormValues) => {
+    const metrics = readMetrics();
+    if (!metrics) return;
     const payload = {
       ...data,
+      ...metrics,
       type,
       thumbnailUrl: data.thumbnailUrl || null,
       galleryUrls,
@@ -741,6 +776,7 @@ export function MediaManager({ type }: MediaManagerProps) {
                     <a href={item.url} target="_blank" rel="noreferrer" className="text-xs text-primary hover:underline flex items-center mt-1">
                       <LinkIcon className="w-3 h-3 mr-1" /> Source
                     </a>
+                    <OwnerMediaActions id={item.id} title={item.title} galleryCount={item.galleryUrls?.length || 0} hasThumbnail={Boolean(item.thumbnailUrl)} />
                   </TableCell>
                   <TableCell>
                     {item.category && (
@@ -762,7 +798,7 @@ export function MediaManager({ type }: MediaManagerProps) {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
-                      <Button variant="ghost" size="icon" onClick={() => openEdit(item)} className="hover:bg-white/10 text-white">
+                      <Button variant="ghost" size="icon" aria-label={`Edit ${item.title}`} onClick={() => openEdit(item)} className="hover:bg-white/10 text-white">
                         <Edit2 className="w-4 h-4" />
                       </Button>
                       <Button variant="ghost" size="icon" onClick={() => setDeleteTarget({ id: item.id, title: item.title })} className="hover:bg-destructive/20 text-destructive">
@@ -1063,6 +1099,7 @@ export function MediaManager({ type }: MediaManagerProps) {
                     className="bg-background border-border resize-none h-20"
                   />
                 </div>
+                {metricsFields}
                 <div className="flex items-center justify-between bg-background p-4 rounded-xl border border-border">
                   <div>
                     <label className="font-medium block text-white text-sm">Feature on Home Page</label>
@@ -1298,6 +1335,7 @@ export function MediaManager({ type }: MediaManagerProps) {
                   <label className="text-sm font-medium mb-1.5 block text-white/80">Description</label>
                   <Textarea {...register("description")} className="bg-background border-border resize-none h-20" />
                 </div>
+                {metricsFields}
                 <div className="flex items-center justify-between bg-background p-4 rounded-xl border border-border">
                   <div>
                     <label className="font-medium block text-white text-sm">Feature on Home Page</label>

@@ -45,11 +45,11 @@ Buka:
 - Website: `http://localhost:4173`
 - Admin dashboard: `http://localhost:4173/admin`
 
-Default admin account:
+Configure the admin account in `.env` for local development:
 
 ```text
-Email: adminrichardjuan@gmail.com
-Password: PersonalBranding10
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=replace-with-a-long-random-password
 ```
 
 Supabase local memakai Docker. Kalau `pnpm db:start` gagal karena Docker belum terinstall/running, install Docker Desktop dulu lalu ulangi perintahnya.
@@ -93,7 +93,7 @@ ADMIN_PASSWORD=your-secure-password
 ADMIN_SESSION_HOURS=2
 SUPABASE_PROJECT_REF=ndbytpnjjodsyizpzpfj
 SUPABASE_URL=https://ndbytpnjjodsyizpzpfj.supabase.co
-SUPABASE_ANON_KEY=sb_publishable_yG8J4W5gu3KtY5vhCkZoTQ_yVI6vIO-
+SUPABASE_ANON_KEY=your-supabase-publishable-key
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 SUPABASE_STORAGE_BUCKET=portfolio-uploads
 ```
@@ -114,6 +114,25 @@ SUPABASE_ACCESS_TOKEN=your-token pnpm db:push
 ```
 
 ## Catatan deploy
+
+### Social media performance (video)
+
+Admin > Videos > Add/Edit > Social media performance lets the owner optionally enter
+views, likes, comments and saves from social post insights. This is manual reporting,
+not an automatic analytics integration or independently verified result.
+Blank values remain hidden; zero remains visible. Turning the toggle off and saving
+removes the metrics. The summary is displayed below the video description in the gallery
+modal and work detail page, never on photo/design items.
+
+Before deploying this feature, apply only the new additive migration
+`supabase/migrations/20261029080000_video_social_metrics.sql` to the linked database.
+Review `pnpm supabase db push --dry-run` first; do not replay seeds or reset production.
+The API now writes the four nullable `social_*` columns, so deploy it only after the
+migration succeeds. Existing values/descriptions, storage and RLS policies are preserved.
+
+Validation: `npm run test:social-metrics`, `npm run test:media-access`,
+`npm run typecheck`, `npm run build`. `node check-social-metrics.mjs` exercises the
+admin and public UI against an isolated local fixture, never the production database.
 
 App ini siap di-import ke Vercel sebagai project Vite:
 

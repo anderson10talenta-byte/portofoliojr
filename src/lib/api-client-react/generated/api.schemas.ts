@@ -5,6 +5,8 @@
  * Richard Juan Portfolio API
  * OpenAPI spec version: 0.1.0
  */
+import type { SocialMetrics } from "@/lib/social-metrics";
+
 export interface HealthStatus {
   status: string;
 }
@@ -44,6 +46,7 @@ export const MediaType = {
 } as const;
 
 export interface Media {
+  socialMetrics?: SocialMetrics | null;
   id: number;
   projectId?: number | null;
   type: MediaType;
@@ -93,6 +96,7 @@ export const CreateMediaBodyType = {
 } as const;
 
 export interface CreateMediaBody {
+  socialMetrics?: SocialMetrics | null;
   projectId?: number | null;
   type: CreateMediaBodyType;
   url: string;
@@ -114,6 +118,7 @@ export const UpdateMediaBodyType = {
 } as const;
 
 export interface UpdateMediaBody {
+  socialMetrics?: SocialMetrics | null;
   projectId?: number | null;
   type?: UpdateMediaBodyType;
   url?: string;

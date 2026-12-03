@@ -1,3 +1,4 @@
+import { SectionLink } from "@/lib/section-navigation";
 "use client";
 
 import type { ReactNode } from "react";
@@ -81,9 +82,9 @@ function BentoGrid({ items, className }: BentoGridProps) {
                   </span>
                 ))}
               </div>
-              <span className="text-xs font-semibold text-[#75b7bb] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <SectionLink href="#contact" className="inline-flex min-h-11 items-center text-sm font-medium text-[#75b7bb] hover:text-white">
                 {item.cta || "Explore ->"}
-              </span>
+              </SectionLink>
             </div>
           </div>
 

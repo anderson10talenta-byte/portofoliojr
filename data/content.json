@@ -1,81 +1,592 @@
 {
   "settings": {
-    "siteTitle": "Richard Juan",
-    "heroTitle": "Richard Juan",
-    "heroSubtitle": "Videographer, photographer, and content strategist in Bandung.",
-    "aboutTitle": "I'm Richard Juan.",
-    "aboutBody": "A visual storyteller based in Bandung. I help brands and individuals communicate their message through purposeful visuals and strategic content.",
-    "location": "Bandung, Indonesia",
-    "email": "hello@richardjuan.com",
-    "phone": "+6281234567890",
-    "instagramUrl": "https://instagram.com/",
-    "linkedinUrl": "https://linkedin.com/",
-    "adminEmail": "adminrichardjuan@gmail.com",
-    "adminPassword": "PersonalBranding10",
     "siteName": "Richard Juan",
     "seoTitle": "Richard Juan | Videographer & Photographer in Bandung",
     "seoDescription": "Richard Juan is a Bandung-based videographer, photographer, and content strategist creating cinematic work for brands, events, and individuals.",
     "seoKeywords": "Bandung videographer, Bandung photographer, video production, commercial photography, social media content",
     "canonicalUrl": "https://richardjuan.com/",
-    "ogImageUrl": "https://richardjuan.com/opengraph.jpg"
+    "ogImageUrl": "https://richardjuan.com/opengraph.jpg",
+    "email": "anderson10.talenta@gmail.com",
+    "phone": "+6285158100651",
+    "location": "Bandung, Indonesia",
+    "aboutBody": "A visual storyteller based in Bandung. I help brands and individuals communicate their message through purposeful visuals and strategic content.",
+    "heroTitle": "Richard Juan",
+    "aboutTitle": "I'm Richard Juan.",
+    "linkedinUrl": "https://linkedin.com/",
+    "heroSubtitle": "Videographer, photographer, and content strategist in Bandung.",
+    "instagramUrl": "https://instagram.com/rchardjuan_",
+    "siteTitle": "Richard Juan",
+    "adminEmail": "admin@example.com",
+    "adminPassword": ""
   },
   "categories": [
-    "Videography",
-    "Photography",
-    "Graphic Design",
-    "Social Media"
+    {
+      "id": 3,
+      "name": "Graphic Design",
+      "type": "all",
+      "createdAt": "2026-06-18T02:00:22.272Z"
+    },
+    {
+      "id": 4,
+      "name": "Social Media",
+      "type": "all",
+      "createdAt": "2026-06-18T02:00:22.272Z"
+    },
+    {
+      "id": 5,
+      "name": "Automotive",
+      "type": "all",
+      "createdAt": "2026-06-27T14:51:51.540Z"
+    },
+    {
+      "id": 6,
+      "name": "Model",
+      "type": "all",
+      "createdAt": "2026-06-27T14:52:03.933Z"
+    },
+    {
+      "id": 8,
+      "name": "Sport",
+      "type": "all",
+      "createdAt": "2026-06-27T14:54:01.253Z"
+    },
+    {
+      "id": 9,
+      "name": "Documentation",
+      "type": "all",
+      "createdAt": "2026-06-27T15:02:01.628Z"
+    },
+    {
+      "id": 10,
+      "name": "Brand",
+      "type": "all",
+      "createdAt": "2026-06-27T15:11:21.519Z"
+    },
+    {
+      "id": 11,
+      "name": "Videography",
+      "type": "all",
+      "createdAt": "2026-06-28T03:19:56.398Z"
+    }
   ],
   "companies": [
     {
-      "id": "company-1",
-      "name": "Free and Safe Indonesia",
-      "websiteUrl": "",
-      "logoUrl": ""
-    },
-    {
-      "id": "company-2",
-      "name": "Blessings Cafe",
-      "websiteUrl": "",
-      "logoUrl": ""
-    },
-    {
       "id": "company-3",
       "name": "Jefs.marketing",
-      "websiteUrl": "",
-      "logoUrl": ""
+      "logoUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782656419752-1.png",
+      "websiteUrl": "https://www.instagram.com/jefs.marketing/",
+      "sortOrder": 2,
+      "active": true,
+      "createdAt": "2026-06-18T02:00:22.272Z"
+    },
+    {
+      "id": 1,
+      "name": "Comvee.official",
+      "logoUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782656449267-2.png",
+      "websiteUrl": "https://www.instagram.com/comvee.official/",
+      "sortOrder": 2,
+      "active": true,
+      "createdAt": "2026-06-28T14:20:57.040Z"
+    },
+    {
+      "id": 2,
+      "name": "Buttonon.official",
+      "logoUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782656595385-3.png",
+      "websiteUrl": "https://www.instagram.com/buttonon.official/",
+      "sortOrder": 2,
+      "active": true,
+      "createdAt": "2026-06-28T14:23:46.784Z"
+    },
+    {
+      "id": 3,
+      "name": "Saejiva",
+      "logoUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782662223438-4.png",
+      "websiteUrl": "https://www.instagram.com/saejiva/",
+      "sortOrder": 2,
+      "active": true,
+      "createdAt": "2026-06-28T15:57:32.065Z"
+    },
+    {
+      "id": 4,
+      "name": "Scaraby.id",
+      "logoUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782662282756-5.png",
+      "websiteUrl": "https://www.instagram.com/scaraby.id/",
+      "sortOrder": 2,
+      "active": true,
+      "createdAt": "2026-06-28T15:58:17.149Z"
+    },
+    {
+      "id": 5,
+      "name": "The Arrows",
+      "logoUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782662334599-6.png",
+      "websiteUrl": "https://www.instagram.com/thearrows.tki/",
+      "sortOrder": 2,
+      "active": true,
+      "createdAt": "2026-06-28T15:59:11.303Z"
     }
   ],
+  "projects": [],
   "media": [
     {
-      "id": "media-1",
-      "title": "Campaign Visual Story",
-      "category": "Videography",
+      "id": 28,
+      "projectId": null,
       "type": "video",
-      "featured": true,
-      "url": "",
-      "thumbnailUrl": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
-      "description": "A cinematic brand piece built around movement, atmosphere, and story."
-    },
-    {
-      "id": "media-2",
-      "title": "Portrait Direction",
-      "category": "Photography",
-      "type": "image",
-      "featured": true,
-      "url": "",
-      "thumbnailUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
-      "description": "Clean portrait visuals with warm direction and premium detail."
-    },
-    {
-      "id": "media-3",
-      "title": "Social Content Set",
-      "category": "Social Media",
-      "type": "image",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782621388127-arrows-birthday.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782621390586-chatgpt-image-jun-11--2026--10_22_12-am.png",
+      "galleryUrls": [],
+      "title": "The Arrows Birthday Celebrate",
+      "description": "Pembuatan cinematic ketika sedang acara birthday dari The Arrows yaitu semua gereja lokal di daerah TKI. Menggunakan kamera sony a7ii dengan lensa 50mm dan di edit oleh saya sendiri.",
+      "socialMetrics": null,
+      "category": "Videography",
       "featured": false,
-      "url": "",
-      "thumbnailUrl": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
-      "description": "Short-form content planning and execution for social channels."
+      "createdAt": "2026-06-28T04:37:26.457Z"
+    },
+    {
+      "id": 27,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782618339394-0626-5-.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782618333200-chatgpt-image-jun-11--2026--10_22_19-am.png",
+      "galleryUrls": [],
+      "title": "Cinematic ZX-250",
+      "description": "Cinematic ZX 250 terbaru untuk mengabadikan moment bareng motor baru. Di Shoot pagi hari sekitar jam 6 pagi sampai jam 7 pagi.",
+      "socialMetrics": null,
+      "category": "Automotive",
+      "featured": false,
+      "createdAt": "2026-06-28T03:46:16.072Z"
+    },
+    {
+      "id": 26,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782618265978-0626-6-.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782618261175-chatgpt-image-jun-11--2026--10_17_37-am.png",
+      "galleryUrls": [],
+      "title": "Parfum Saejiva x Aruma",
+      "description": "Pembuatan product launch special colaborasi dengan Aruma seorang musisi yang berhasil menginspirasi nama parfum dan aroma wangi brand saejiva.",
+      "socialMetrics": null,
+      "category": "Brand",
+      "featured": true,
+      "createdAt": "2026-06-28T03:44:47.995Z"
+    },
+    {
+      "id": 25,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782617455380-0626-4-.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782617931675-chatgpt-image-jun-11--2026--10_22_17-am.png",
+      "galleryUrls": [],
+      "title": "Sweet Seventeen Kesya",
+      "description": "Pembuatan video ini untuk keperluan dokumentasi video untuk mengabadikan moment moment ulang tahun ke 17 kesya yang dirayakan di Mercusuar Cafe & Resto. Menggunakan gear Sony a6400 dengan lensa 16 -35 mm menggunakan gimbal zhiyun webill",
+      "socialMetrics": null,
+      "category": "Videography",
+      "featured": false,
+      "createdAt": "2026-06-28T03:31:00.679Z"
+    },
+    {
+      "id": 24,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782617129466-0626-3-.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782617726860-chatgpt-image-jun-11--2026--10_22_14-am.png",
+      "galleryUrls": [],
+      "title": "Company Profile Blessing Art Space & Eatery",
+      "description": "Pembuatan video ini untuk keperluan company profile untuk Cafe Blessing Art Space & Eatery. Menceritakan tentang sejarah dan juga harapan untuk orang-orang yang datang ke cafenya. Menampilkan visual dan story telling tempat yang aestethic. Gear menggunakan Sony A6400 dengan 2 lensa 50MM dan 30MM",
+      "socialMetrics": null,
+      "category": "Videography",
+      "featured": false,
+      "createdAt": "2026-06-28T03:25:34.667Z"
+    },
+    {
+      "id": 23,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782616993506-0626-2-.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782617626356-chatgpt-image-jun-11--2026--10_22_29-am.png",
+      "galleryUrls": [],
+      "title": "Sangjit Dinan & Vina",
+      "description": "Pembuatan video ini untuk keperluan dokumentasi video untuk mengabadikan moment sangjit dari Dinan & Vina. Menggunakan gear sony a7II dengan lensa 35mm.",
+      "socialMetrics": null,
+      "category": "Videography",
+      "featured": true,
+      "createdAt": "2026-06-28T03:23:19.376Z"
+    },
+    {
+      "id": 22,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782616930692-0626-1-.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782616929240-chatgpt-image-jun-11--2026--10_17_26-am.png",
+      "galleryUrls": [],
+      "title": "Cinematic Tebing keraton",
+      "description": "Pembuatan cinematic ketika sedang bermain bersama teman menggunakan Iphone 10 yang dimiliki oleh teman saya menggunakan Gimbal Zhiyun, serta editing dan color grading dilakukan oleh saya sendiri.",
+      "socialMetrics": null,
+      "category": "Videography",
+      "featured": false,
+      "createdAt": "2026-06-28T03:22:31.150Z"
+    },
+    {
+      "id": 21,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782616722978-0626.mp4",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782616735939-chatgpt-image-jun-11--2026--10_17_18-am.png",
+      "galleryUrls": [],
+      "title": "Cinematic | Zero to Hero Competition",
+      "description": "Pembuatan cinematic ini ketika kita mengikuti acara zero to hero dari gereja rehoboth yang diselengarakan 2 hari. Dengan menggunakan gear canon 200d dengan lensa 17-25mm dan 600d dengan lensa 50mm. Dan kita meraih Juara 2 dari acara tersebut",
+      "socialMetrics": null,
+      "category": "Videography",
+      "featured": false,
+      "createdAt": "2026-06-28T03:19:21.622Z"
+    },
+    {
+      "id": 20,
+      "projectId": null,
+      "type": "video",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782576914223-0626-1-.mov",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782576943245-chatgpt-image-jun-27--2026--10_47_01-pm.png",
+      "galleryUrls": [],
+      "title": "Labuan Bajo Cinematic",
+      "description": "Traveling Vlog ketika ke Labuan Bajo, Gear menggunakan A6400 dengan lensa 30mm ",
+      "socialMetrics": null,
+      "category": "Videography",
+      "featured": true,
+      "createdAt": "2026-06-27T16:16:27.821Z"
+    },
+    {
+      "id": 19,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574628334-61.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574628334-61.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574628334-61.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574632949-62.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574637056-63.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574640966-64.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574644515-65.png"
+      ],
+      "title": "Scaraby.id",
+      "description": "Hasil foto-foto ini merupakan project fashion photoshoot untuk SCARABY.ID. Sesi ini mengangkat konsep yang clean dan sporty, dengan kombinasi studio dan outdoor untuk menampilkan sisi performa sekaligus lifestyle. Penggunaan lighting dibuat simpel agar fokus tetap ke bentuk, fit, dan detail produk. Momen yang diambil lebih ke arah pose natural dan aktivitas ringan seperti stretching dan running, sehingga outfit terlihat nyaman dan fungsional saat dipakai. Melalui pendekatan ini, produk SCARABY ditampilkan sebagai activewear yang simpel, fit di badan, dan cocok digunakan untuk aktivitas olahraga maupun daily wear.",
+      "socialMetrics": null,
+      "category": "Brand",
+      "featured": true,
+      "createdAt": "2026-06-27T15:37:31.494Z"
+    },
+    {
+      "id": 18,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574136605-55.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574136605-55.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574136605-55.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574141516-56.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574146745-57.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574151338-58.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574156343-59.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574161889-60.png"
+      ],
+      "title": "Buttonon.official",
+      "description": "Hasil foto-foto ini merupakan project fashion photoshoot untuk BUTTONON.OFFICIAL. Sesi ini mengangkat konsep yang natural dan ringan, dengan perpaduan lokasi outdoor dan indoor untuk menciptakan suasana yang lebih hidup dan variatif. Penggunaan natural light membuat hasil foto terasa hangat dan lebih dekat dengan keseharian. Momen yang diambil banyak berfokus pada aktivitas sederhana seperti jalan santai, duduk, membaca, hingga interaksi dengan pasangan, sehingga outfit terlihat lebih relatable dan mudah dibayangkan saat dipakai. Melalui pendekatan ini, koleksi BUTTONON ditampilkan sebagai outfit yang nyaman, feminin, dan effortless untuk digunakan di berbagai momen sehari-hari.",
+      "socialMetrics": null,
+      "category": "Brand",
+      "featured": true,
+      "createdAt": "2026-06-27T15:29:56.489Z"
+    },
+    {
+      "id": 17,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574027862-49.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574027862-49.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574027862-49.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574032520-50.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574038085-51.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574042718-52.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574047893-53.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782574053582-54.png"
+      ],
+      "title": "Comvee.official New Catalog",
+      "description": "Hasil foto-foto ini merupakan project fashion photoshoot untuk COMVEE.OFFICIAL dalam peluncuran koleksi kedua mereka. Sesi ini mengambil konsep yang lebih santai dan natural, dengan pengambilan gambar di area cafe dan outdoor. Pencahayaan mengandalkan natural light sehingga hasil foto terasa lebih soft, clean, dan dekat dengan keseharian. Momen yang diambil berfokus pada interaksi antar talent serta aktivitas ringan seperti duduk santai, ngobrol, hingga berjalan bersama. Pendekatan ini membuat outfit terlihat lebih hidup dan mudah dibayangkan saat dipakai sehari-hari. Melalui sesi ini, koleksi terbaru COMVEE ditampilkan sebagai pilihan outfit yang simpel, nyaman, dan tetap stylish untuk berbagai aktivitas.",
+      "socialMetrics": null,
+      "category": "Brand",
+      "featured": false,
+      "createdAt": "2026-06-27T15:28:24.796Z"
+    },
+    {
+      "id": 16,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573496244-44.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573496244-44.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573496244-44.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573501403-45.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573505857-46.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573510034-47.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573515083-48.png"
+      ],
+      "title": "Comvee.official First Catalog",
+      "description": "Hasil foto-foto ini merupakan project fashion photoshoot untuk COMVEE.OFFICIAL, dalam rangka peluncuran produk pertama mereka. Koleksi ini mengangkat konsep daily wear yang clean, modest, dan versatile, cocok digunakan untuk aktivitas sehari-hari. Sesi dilakukan di area outdoor dengan nuansa urban & lifestyle, memanfaatkan natural light untuk menghasilkan tone yang fresh dan relatable. Pendekatan visual dibuat lebih casual, dengan storytelling aktivitas seperti berjalan, berkumpul, hingga daily routine. \n\nFokus utama dari photoshoot ini adalah menampilkan bagaimana outfit bisa digunakan dalam berbagai situasi, sekaligus membangun image brand yang simpel, modern, dan dekat dengan keseharian target market.",
+      "socialMetrics": null,
+      "category": "Brand",
+      "featured": false,
+      "createdAt": "2026-06-27T15:25:33.216Z"
+    },
+    {
+      "id": 15,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573383132-41.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573383132-41.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573383132-41.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573378641-42.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573373575-43.png"
+      ],
+      "title": "Aemo Craft",
+      "description": "Hasil foto-foto ini merupakan project product local untuk brand handmade Aemo Craft. Produk yang diangkat berupa tas dengan sentuhan craft & artistic detail, menggabungkan material alami dengan elemen desain floral yang unik. Sesi dilakukan di studio dengan konsep clean dan natural, untuk menonjolkan tekstur, detail jahitan, serta karakter handmade dari setiap produk. Fokus utama dari photoshoot ini adalah memperlihatkan kualitas, keunikan desain, serta nilai craftsmanship mulai dari close-up detail hingga overall look sehingga setiap produk terasa lebih eksklusif dan memiliki cerita.",
+      "socialMetrics": null,
+      "category": "Brand",
+      "featured": false,
+      "createdAt": "2026-06-27T15:16:39.471Z"
+    },
+    {
+      "id": 14,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573152337-37.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573152337-37.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573152337-37.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573156485-38.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573160648-39.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782573166924-40.png"
+      ],
+      "title": "Parfum Saejiva x Aruma",
+      "description": "Pembuatan product launch special colaborasi dengan Aruma seorang musisi yang berhasil menginspirasi nama parfum dan aroma wangi brand saejiva.",
+      "socialMetrics": null,
+      "category": "Brand",
+      "featured": true,
+      "createdAt": "2026-06-27T15:12:59.610Z"
+    },
+    {
+      "id": 13,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572593007-34.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572593007-34.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572593007-34.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572597610-36.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572601651-35.png"
+      ],
+      "title": "Graduation SLB School",
+      "description": "Hasil foto-foto ini merupakan dokumentasi kegiatan wisuda siswa sekolah berkebutuhan khusus (SLB). Momen yang diambil berfokus pada pencapaian, serta kebahagiaan para siswa dalam merayakan kelulusan mereka. Sesi ini dipenuhi dengan suasana haru, bangga, dan penuh makna, mulai dari prosesi pemberian penghargaan, penampilan, hingga support dari orang tua dan guru yang turut hadir. Bukan hanya seremoni, kegiatan ini menjadi simbol kerja keras, ketekunan, dan semangat para siswa dalam menempuh pendidikan, sekaligus momen berharga yang mempererat kebersamaan antara siswa, keluarga, dan guru-guru.",
+      "socialMetrics": null,
+      "category": "Documentation",
+      "featured": false,
+      "createdAt": "2026-06-27T15:03:40.782Z"
+    },
+    {
+      "id": 12,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572472837-31.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572472837-31.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572472837-31.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572477821-32.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572483618-33.png"
+      ],
+      "title": "Gogomov3",
+      "description": "Hasil foto-foto ini merupakan dokumentasi kegiatan natal bersama anak & keluarga dari GOGOMOV3. Momen yang diambil berfokus pada interaksi hangat antara anak-anak, orang tua, serta berbagai aktivitas seru yang berlangsung selama acara. Sesi ini penuh keceriaan dan penuh senyuman, mulai dari permainan, pembagian hadiah, hingga momen spesial bersama Santa Clause yang menambah kesan joyful dan memorable.",
+      "socialMetrics": null,
+      "category": "Documentation",
+      "featured": false,
+      "createdAt": "2026-06-27T15:01:36.675Z"
+    },
+    {
+      "id": 11,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572420860-28.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572420860-28.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572420860-28.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572425641-29.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572431721-30.png"
+      ],
+      "title": "Jevon Group Padel",
+      "description": "Hasil foto-foto ini merupakan dokumentasi sesi Jevon dan teman-teman padelnya. Momen yang diambil berfokus pada aktivitas permainan, mulai dari rally, serve, hingga interaksi tim yang penuh energi di dalam court. Sesi dilakukan di indoor padel court, dengan lighting yang clean dan kontras, menghasilkan tone yang fresh dan sporty. Setiap frame menangkap pergerakan cepat, fokus pemain, serta dinamika permainan yang intens.",
+      "socialMetrics": null,
+      "category": "Sport",
+      "featured": false,
+      "createdAt": "2026-06-27T15:00:35.384Z"
+    },
+    {
+      "id": 10,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572380469-25.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572380469-25.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572380469-25.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572385161-26.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572390045-27.png"
+      ],
+      "title": "Basketball League",
+      "description": "Hasil foto-foto ini merupakan dokumentasi personal dari @rchardjuan_. Momen yang diambil berfokus pada kegiatan basket bersama, mulai dari pemanasan, gameplay, sampai interaksi santai antar pemain di dalam lapangan. Sesi ini dilakukan di indoor court, dengan suasana yang cukup intens dan penuh energi. Setiap frame menangkap keseruan permainan mulai dari fokus saat shooting, komunikasi tim, hingga ekspresi spontan yang muncul di setiap pertandingan. Lebih dari sekadar olahraga, kegiatan ini juga menggambarkan kebersamaan, teamwork, dan keseruan yang tercipta di dalam komunitas mereka.",
+      "socialMetrics": null,
+      "category": "Sport",
+      "featured": false,
+      "createdAt": "2026-06-27T14:59:55.467Z"
+    },
+    {
+      "id": 9,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572332451-22.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572332451-22.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572332451-22.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572337121-23.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572341395-24.png"
+      ],
+      "title": "Neelsen | ZX 25",
+      "description": "Hasil foto-foto ini merupakan hasil freelance dari @dp.shoots. Client kali ini Neelsen dengan motor ZX-25 yang tampil clean dengan nuansa street urban yang modern dan minimal. Fotoshoot dilakukan pada pagi hari, sekitar jam 07.00 sampai 09.00, dengan pencahayaan natural yang soft dan sedikit cool tone yang bikin hasil foto terasa lebih calm dan aesthetic. Diambil di area perkotaan dengan background bangunan klasik dan jalanan kota, sesi ini berfokus pada portrait rider, lifestyle urban, serta kombinasi antara still dan motion yang memberikan feel santai tapi tetap stylish.",
+      "socialMetrics": null,
+      "category": "Automotive",
+      "featured": false,
+      "createdAt": "2026-06-27T14:59:06.831Z"
+    },
+    {
+      "id": 8,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572278685-19.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572278685-19.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572278685-19.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572283662-20.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572289801-21.png"
+      ],
+      "title": "Diazpraga | Yamaha R6",
+      "description": "Hasil foto-foto ini merupakan hasil freelance dari @dp.shoots. Client kali ini Diazpraga dengan motor Yamaha R6 yang tampil mewah dengan dominasi warna hitam dan aksen gold yang standout. Fotoshoot dilakukan pada pagi menjelang siang, sekitar jam 16.00 sampai 17.00, dengan pencahayaan natural yang soft namun tetap mempertahankan detail dan tone clean yang elegan. Diambil di area residential dengan nuansa rumah dan pepohonan, sesi ini berfokus pada detail modifikasi, stance motor, serta karakter rider yang terlihat lebih calm tapi tetap powerful.",
+      "socialMetrics": null,
+      "category": "Automotive",
+      "featured": false,
+      "createdAt": "2026-06-27T14:58:27.434Z"
+    },
+    {
+      "id": 7,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572190758-16.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572190758-16.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572190758-16.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572195141-17.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782572200094-18.png"
+      ],
+      "title": "Martin & Bella | CBR 250",
+      "description": "Hasil foto-foto ini merupakan hasil freelance dari @dp.shoots. Client kali ini Martin & Bella dengan motor CBR 250 yang tampil sporty dengan sentuhan emosional dan storytelling yang kuat. Fotoshoot dilakukan pada sore hari, sekitar jam 15.30 sampai 17.30, dengan pencahayaan natural yang hangat dan sedikit golden tone yang bikin suasana terasa lebih intimate. Diambil di area jalanan rindang dengan nuansa nature, sesi ini berfokus pada chemistry antara rider, storytelling relationship, serta perpaduan couple moment yang terasa romantis dan seru.",
+      "socialMetrics": null,
+      "category": "Automotive",
+      "featured": false,
+      "createdAt": "2026-06-27T14:56:58.064Z"
+    },
+    {
+      "id": 6,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571862422-13.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571862422-13.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571862422-13.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571868435-14.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571873316-15.png"
+      ],
+      "title": "Hansen | CBR250",
+      "description": "Hasil foto-foto ini merupakan hasil freelance dari @dp.shoots. Client kali ini Hansen dengan motor CBR250 yang tampil agresif dengan dominasi warna merah yang bold dan sporty. Fotoshoot dilakukan pada siang menuju sore hari, sekitar jam 15.30 sampai 17.30, dengan pencahayaan natural yang cukup keras namun tetap menghasilkan tone hangat dan kontras yang kuat. Diambil di area jalanan rindang dengan nuansa urban dan sedikit sentuhan nature, sesi ini berfokus pada kombinasi motion dan still shot untuk menangkap feel kecepatan, karakter rider, serta detail motor yang lebih racing dan powerful.",
+      "socialMetrics": null,
+      "category": "Automotive",
+      "featured": false,
+      "createdAt": "2026-06-27T14:51:29.128Z"
+    },
+    {
+      "id": 5,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571707832-10.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571707832-10.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571707832-10.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571713976-11.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571719942-12.png"
+      ],
+      "title": "Edo | Aerox 155",
+      "description": "Hasil foto-foto ini merupakan hasil freelance dari @dp.shoots. Client kali ini Edo dengan motor Aerox 155 yang tampil clean dengan sentuhan modifikasi elegan. Fotoshoot dilakukan jam 6 pagi dimana lighting natural berpadu dengan ambience urban yang bikin tone foto jadi lebih cinematic dan bold. Diambil di area sekitar bangunan modern dengan konsep street & lifestyle, sesi ini berfokus untuk menangkap karakter motor sekaligus vibe rider yang lebih edgy dan stylish.",
+      "socialMetrics": null,
+      "category": "Automotive",
+      "featured": false,
+      "createdAt": "2026-06-27T14:48:48.243Z"
+    },
+    {
+      "id": 4,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571593927-7.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571593927-7.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571593927-7.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571598667-8.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571603126-9.png"
+      ],
+      "title": "Alvin | ZX25",
+      "description": "Hasil foto foto ini merupakan hasil freelance dari @dp.shoots client kali ini Alvin menggunakan motor terbaru dari Kawasaki pada saat itu ZX 25. Fotoshoots pada pagi hari sekitar jam 7 pagi sampai jam 8/9 .",
+      "socialMetrics": null,
+      "category": "Automotive",
+      "featured": false,
+      "createdAt": "2026-06-27T14:47:07.487Z"
+    },
+    {
+      "id": 3,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571260053-4.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571260053-4.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571260053-4.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571264836-5.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782571268654-6.png"
+      ],
+      "title": "Street Collection Photo",
+      "description": "Street foto ketika di Braga, Pantai Santolo dan Paskal 23. Diambil ketika lagi acara hunting foto dan juga ketika berbain bersama rekan fotographer untuk mencari dan mengabadikan moment sekitar.",
+      "socialMetrics": null,
+      "category": "Model",
+      "featured": false,
+      "createdAt": "2026-06-27T14:45:27.116Z"
+    },
+    {
+      "id": 2,
+      "projectId": null,
+      "type": "photo",
+      "url": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782546170116-1.png",
+      "thumbnailUrl": "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782546170116-1.png",
+      "galleryUrls": [
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782546170116-1.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782546174299-2.png",
+        "https://ndbytpnjjodsyizpzpfj.supabase.co/storage/v1/object/public/portfolio-uploads/uploads/1782546178196-3.png"
+      ],
+      "title": "Arna & Tasya",
+      "description": "Street Photo yang diambil di Jalan ABC, foto diambil ketika pagi hari sekitar pukul 7 pagi. Mengabadikan moment sepinya jalan ABC ketika pagi dan suasan vintage ala ala bangunan lama. Diambil menggunakan: Kamera = M10 Lensa = Fix 50mm",
+      "socialMetrics": null,
+      "category": "Model",
+      "featured": false,
+      "createdAt": "2026-06-27T07:43:23.767Z"
     }
-  ],
-  "projects": []
+  ]
 }

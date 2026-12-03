@@ -1,27 +1,26 @@
-let cachedAdminState: boolean | null =
-  typeof window !== "undefined" ? window.sessionStorage.getItem("portfolio_admin_ok") === "true" : null;
+// Only reuse a recently verified session within this page, never browser storage.
+let cachedAdminState: boolean | null = null;
+let checkedAt = 0;
+const cacheDuration = 30_000;
 let pendingAdminCheck: Promise<boolean> | null = null;
 
 export function getCachedAdminState() {
-  return cachedAdminState;
+  return Date.now() - checkedAt < cacheDuration ? cachedAdminState : null;
 }
 
 export function setCachedAdminState(value: boolean) {
   cachedAdminState = value;
-  if (typeof window !== "undefined") {
-    if (value) window.sessionStorage.setItem("portfolio_admin_ok", "true");
-    else window.sessionStorage.removeItem("portfolio_admin_ok");
-  }
+  checkedAt = Date.now();
 }
 
 export async function checkAdminSession({ force = false }: { force?: boolean } = {}) {
-  if (!force && cachedAdminState === true) return true;
+  if (!force && getCachedAdminState() === true) return true;
   if (!force && pendingAdminCheck) return pendingAdminCheck;
 
-  pendingAdminCheck = fetch("/api/admin/check", { credentials: "include" })
+  pendingAdminCheck = fetch("/api/admin/check", { credentials: "include", cache: "no-store" })
     .then((response) => response.json())
     .then((data) => {
-      const isAdmin = Boolean(data.isAdmin);
+      const isAdmin = data.isAdmin === true;
       setCachedAdminState(isAdmin);
       return isAdmin;
     })

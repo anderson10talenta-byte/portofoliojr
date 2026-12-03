@@ -5,6 +5,9 @@ import { ArrowLeft, Camera } from "lucide-react";
 import { useListMedia } from "@workspace/api-client-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SectionLink } from "@/lib/section-navigation";
+import { ProtectedVideo } from "@/components/ui/public-media-protection";
+import { SocialMetricsSummary } from "@/components/ui/social-metrics-summary";
 
 function updatePageMeta(opts: {
   title: string;
@@ -109,13 +112,13 @@ export default function WorkDetail() {
 
       <main className="mx-auto max-w-5xl px-4 pb-20 pt-32 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <a
+          <SectionLink
             href="/#work"
             className="inline-flex items-center gap-2 font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             <ArrowLeft size={16} />
             Back to portfolio
-          </a>
+          </SectionLink>
         </div>
 
         {isLoading ? (
@@ -157,38 +160,34 @@ export default function WorkDetail() {
               {item.title}
             </h1>
 
-            <div className="mb-8 overflow-hidden rounded-lg bg-black">
+            <div data-protected-media className={`mb-8 overflow-hidden rounded-lg ${isVideo ? "" : "bg-black"}`}>
               {isVideo ? (
                 (() => {
                   const yt = getYouTubeEmbedUrl(item.url);
                   const direct = isDirectVideo(item.url);
                   return (
-                    <div className="relative aspect-video w-full">
+                    <div className="w-full">
                       {yt && (
                         <iframe
                           src={yt}
-                          className="absolute inset-0 h-full w-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          className={item.url.includes("/shorts/") ? "portfolio-short-video rounded-lg" : "aspect-video w-full"}
+                          allow="accelerometer; autoplay; encrypted-media; gyroscope"
                           allowFullScreen
                           title={item.title}
                         />
                       )}
                       {!yt && direct && (
-                        <video src={item.url} className="absolute inset-0 h-full w-full" controls />
+                        <ProtectedVideo key={item.url} src={item.url} preload="metadata" className="portfolio-native-video rounded-lg" />
                       )}
                       {!yt && !direct && (
-                        <iframe
-                          src={item.url}
-                          className="absolute inset-0 h-full w-full"
-                          allowFullScreen
-                          title={item.title}
-                        />
+                        <p className="p-8 text-center text-sm text-white/70">A video preview is not available for this format.</p>
                       )}
                     </div>
                   );
                 })()
               ) : (
                 <img
+                  draggable={false}
                   src={item.thumbnailUrl || item.url}
                   alt={item.title}
                   className="max-h-[70vh] w-full object-contain"
@@ -201,6 +200,10 @@ export default function WorkDetail() {
                 {item.description}
               </p>
             )}
+
+            <div className="max-w-xl">
+              <SocialMetricsSummary type={item.type} metrics={item.socialMetrics} />
+            </div>
 
             <div className="mt-12 border-t border-border/50 pt-8">
               <p className="text-sm text-muted-foreground">

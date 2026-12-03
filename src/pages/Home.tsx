@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -22,13 +22,16 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BentoGrid, type BentoItem } from "@/components/ui/bento-grid";
 import { MediaDetailModal } from "@/components/ui/MediaDetailModal";
-import InteractiveBentoGallery, { type BentoGalleryItem } from "@/components/ui/interactive-bento-gallery";
-import { Component as EtheralShadow } from "@/components/ui/etheral-shadow";
-import { CompaniesSlider } from "@/components/CompaniesSlider";
+import InteractiveBentoGallery, { GalleryCover, type BentoGalleryItem } from "@/components/ui/interactive-bento-gallery";
+import ResponsiveHeroBanner from "@/components/ui/responsive-hero-banner";
+import { ParallaxComponent } from "@/components/ui/parallax-scrolling";
+import { useCompanies } from "@/lib/companies";
+import { usePublicSectionRoute } from "@/lib/section-navigation";
 import { applySeo, defaultSiteSettings, useSiteSettings } from "@/lib/siteSettings";
 import { usePortfolioCategories } from "@/lib/categories";
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
+const EMPTY_MEDIA: Media[] = [];
 
 const serviceItems: BentoItem[] = [
   {
@@ -125,38 +128,26 @@ const workExperience = [
   },
 ];
 
-const bentoSpans = [
-  "sm:col-span-1 sm:row-span-3 md:col-span-1 md:row-span-3",
-  "sm:col-span-2 sm:row-span-2 md:col-span-2 md:row-span-2",
-  "sm:col-span-1 sm:row-span-2 md:col-span-1 md:row-span-3",
-  "sm:col-span-2 sm:row-span-2 md:col-span-2 md:row-span-2",
-  "sm:col-span-1 sm:row-span-3 md:col-span-1 md:row-span-3",
-  "sm:col-span-2 sm:row-span-2 md:col-span-2 md:row-span-2",
-  "sm:col-span-1 sm:row-span-2 md:col-span-1 md:row-span-3",
-  "sm:col-span-2 sm:row-span-2 md:col-span-2 md:row-span-2",
-] as const;
-
 function toBentoGalleryItems(items: Media[]): BentoGalleryItem[] {
-  return items.slice(0, 8).map((item, index) => ({
+  return items.map((item) => ({
     id: item.id,
     type: item.type,
     title: item.title,
     desc: item.description || "Purposeful visual story for modern brands.",
+    socialMetrics: item.socialMetrics,
     url: item.url,
-    thumbnailUrl: item.thumbnailUrl || item.galleryUrls?.[0] || (item.type === "video" ? asset("about-portrait.png") : item.url),
-    span: bentoSpans[index % bentoSpans.length],
+    thumbnailUrl: item.thumbnailUrl || item.galleryUrls?.[0],
     category: item.category,
   }));
 }
 
 function PortfolioCard({ media, onOpen, featured = false }: { media: Media; onOpen: () => void; featured?: boolean }) {
-  const image = media.thumbnailUrl || media.url;
   return (
     <button
       onClick={onOpen}
       className={`group relative block w-full overflow-hidden rounded-[1.25rem] border border-white/10 bg-[#101313] text-left transition duration-500 hover:-translate-y-0.5 hover:border-white/24 ${featured ? "aspect-[4/4.35]" : "aspect-[4/2.95]"}`}
     >
-      <img src={image} alt={media.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+      <GalleryCover item={{ ...media, thumbnailUrl: media.thumbnailUrl || media.galleryUrls?.[0] }} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/84 via-black/8 to-transparent" />
       <div className="absolute inset-0 opacity-0 ring-1 ring-inset ring-white/14 transition duration-500 group-hover:opacity-100" />
       {media.type === "video" && (
@@ -198,10 +189,12 @@ export default function Home() {
   const [modalItems, setModalItems] = useState<Media[]>([]);
   const [modalIndex, setModalIndex] = useState(0);
   const mediaQuery = useListMedia();
-  const liveMedia = Array.isArray(mediaQuery.data) ? mediaQuery.data : [];
+  const liveMedia = Array.isArray(mediaQuery.data) ? mediaQuery.data : EMPTY_MEDIA;
   const media = liveMedia;
   const { data: settings = defaultSiteSettings } = useSiteSettings();
   const { data: portfolioCategories = [] } = usePortfolioCategories();
+  const { data: companies = [], isLoading: companiesLoading } = useCompanies();
+  usePublicSectionRoute(!mediaQuery.isLoading && !companiesLoading);
 
   useEffect(() => { applySeo(settings); }, [settings]);
 
@@ -212,7 +205,6 @@ export default function Home() {
     return media.filter((item) => item.category?.toLowerCase() === term);
   }, [filter, media]);
   const selectedMedia = useMemo(() => media.filter((item) => item.featured).slice(0, 4), [media]);
-  const categoryCount = Math.max(portfolioCategories.length, 4);
   const filteredBentoItems = useMemo(() => toBentoGalleryItems(filtered), [filtered]);
 
   const openMedia = (items: Media[], index: number) => {
@@ -227,74 +219,25 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#080a0a] text-[#e9ece8]">
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+    <ParallaxComponent className="portfolio-page min-h-screen bg-[#080a0a] text-[#e9ece8]">
+      <Navbar variant="hero" />
 
       <main>
-        <section id="top" className="relative min-h-[760px] overflow-hidden md:min-h-[860px]">
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#080a0a_0%,#0b0f0f_58%,#0d1010_100%)]" />
-          <EtheralShadow
-            className="pointer-events-none absolute inset-0 opacity-90"
-            color="rgba(196, 148, 75, 0.82)"
-            animation={{ scale: 88, speed: 68 }}
-            noise={{ opacity: 0.2, scale: 1 }}
-            sizing="fill"
-            showTitle={false}
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_26%,rgba(117,183,187,0.2),transparent_30%),radial-gradient(circle_at_28%_66%,rgba(212,164,84,0.14),transparent_38%)]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080a0a]/88 via-[#080a0a]/36 to-[#080a0a]/68" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
-          <div className="relative mx-auto grid min-h-[760px] max-w-[1440px] items-center gap-16 px-6 pb-16 pt-28 md:min-h-[860px] md:px-12 lg:grid-cols-[1.06fr_0.94fr] lg:px-20">
-            <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-[760px]">
-              <div className="mb-7 inline-flex items-center gap-3 border-b border-white/18 pb-2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/52">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#d4a454]" />
-                Bandung based visual storyteller
-              </div>
-              <h1 className="font-display text-6xl font-light leading-[0.94] text-white sm:text-7xl lg:text-[104px]">
-                {settings.heroTitle}
-                <span className="block text-white/34">Visual Storytelling</span>
-              </h1>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-white/72 md:text-xl">{settings.heroSubtitle}</p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <a href="#work" className="group inline-flex h-13 items-center gap-5 rounded-full bg-white px-7 text-sm font-medium text-[#0b0f0f] transition hover:bg-[#d4a454]">View Work <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></a>
-                <a href="#contact" className="group inline-flex h-13 items-center gap-5 rounded-full border border-white/18 px-7 text-sm font-medium text-white/76 transition hover:border-white/34 hover:text-white">Start a Project <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></a>
-              </div>
-              <div className="mt-14 grid max-w-2xl grid-cols-3 gap-px border border-white/10 bg-white/10">
-                {[
-                  ["5+", "Years creating"],
-                  [`${media.length || 60}+`, "Published assets"],
-                  [`${categoryCount}`, "Creative lanes"],
-                ].map(([value, label]) => (
-                  <div key={label} className="bg-[#080a0a] p-4">
-                    <strong className="font-display text-2xl font-light text-white/92 md:text-3xl">{value}</strong>
-                    <span className="mt-1 block text-[11px] uppercase tracking-[0.13em] text-white/42">{label}</span>
-                  </div>
-                ))}
-              </div>
-              <a href="#selected" className="mt-12 inline-flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.18em] text-white/46">
-                <span className="h-9 w-px bg-white/18" /> Scroll to explore
-              </a>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.15 }} className="relative hidden min-h-[620px] lg:block">
-              <div className="absolute right-0 top-8 h-[520px] w-[390px] rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-2">
-                <img src={selectedMedia[0]?.thumbnailUrl || asset("about-portrait.png")} alt="" className="h-full w-full rounded-[1.15rem] object-cover grayscale-[12%]" />
-              </div>
-              <div className="absolute bottom-14 left-0 h-[300px] w-[260px] rounded-[1.25rem] border border-white/10 bg-[#0d1212] p-2">
-                <img src={selectedMedia[1]?.thumbnailUrl || asset("about-portrait.png")} alt="" className="h-full w-full rounded-[0.9rem] object-cover grayscale-[18%]" />
-              </div>
-              <div className="absolute bottom-0 right-12 max-w-xs border-l border-white/16 bg-[#080a0a]/80 p-5 backdrop-blur-xl">
-                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/44">Current focus</p>
-                <p className="mt-3 text-sm leading-6 text-white/68">Cinematic content systems for brands, events, and social campaigns.</p>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+        <ResponsiveHeroBanner
+          title={settings.heroTitle}
+          description={settings.heroSubtitle}
+          backgroundImageUrl={selectedMedia[0]?.thumbnailUrl || selectedMedia[0]?.galleryUrls?.[0]}
+          fallbackImageUrl={asset("about-portrait-1080w.webp")}
+          partners={companies.filter((company) => company.active).map((company) => ({
+            name: company.name, logoUrl: company.logoUrl, href: company.websiteUrl,
+          }))}
+        />
 
-        <div className="mx-auto max-w-[1440px] space-y-24 px-6 pb-8 md:px-12 lg:px-20">
-          <CompaniesSlider />
+        <div className="mx-auto max-w-[1440px] space-y-24 px-6 pb-8 pt-20 md:px-12 lg:px-20">
 
           <section id="selected" className="scroll-mt-24 pt-2">
-            <SectionIntro eyebrow="Selected Work" title="A sharper first look at recent visual stories." text="Featured work gets the cinematic treatment first: stronger cover images, faster scanning, and clearer creative context." />
+            <SectionIntro eyebrow="Selected Work" title="Stories worth a closer look." text="A selection of photography, films, and brand stories, made with intention." />
             {mediaQuery.isLoading ? (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {Array.from({ length: 4 }).map((_, index) => <div key={index} className="aspect-[4/4.1] animate-pulse rounded-[1.75rem] bg-white/5" />)}
@@ -315,26 +258,26 @@ export default function Home() {
           </section>
 
           <section id="services" className="scroll-mt-24">
-            <SectionIntro eyebrow="Services" title="One creative partner from concept to final delivery." text="Clear lanes make it easier for clients to understand what to book, what they get, and where each deliverable lives." />
+            <SectionIntro eyebrow="Services" title="From first idea to final frame." text="Photography, films, design, and social content shaped around your brand." />
             <BentoGrid items={serviceItems} />
           </section>
 
-          <section id="work" className="scroll-mt-24">
+          <section id="work" className="min-w-0 scroll-mt-24">
             <div className="mb-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <p className="section-label mb-4">Portfolio</p>
-                <h2 className="mb-6 max-w-2xl font-display text-4xl font-light leading-tight text-white md:text-6xl">Explore by creative discipline.</h2>
-                <div className="flex flex-wrap gap-2">
+                <h2 className="mb-6 max-w-2xl font-display text-4xl font-light leading-tight text-white md:text-6xl">Different formats.<br /><span className="text-white/60">The same attention to detail.</span></h2>
+                <div className="flex min-w-0 flex-wrap gap-2" role="group" aria-label="Filter portfolio">
                   {filters.map((item) => (
-                    <button key={item} onClick={() => setFilter(item)} className={`rounded-full border px-4 py-2 text-xs transition ${filter === item ? "border-white bg-white text-[#101212]" : "border-white/10 bg-transparent text-white/54 hover:border-white/24 hover:text-white"}`}>{item}</button>
+                    <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={`min-h-11 max-w-full rounded-full border px-4 py-2 text-sm transition-colors ${filter === item ? "border-white bg-white text-[#101212]" : "border-white/15 bg-transparent text-white/70 hover:border-white/30 hover:text-white"}`}>{item}</button>
                   ))}
                 </div>
               </div>
             </div>
             {mediaQuery.isLoading ? (
-              <div className="grid auto-rows-[72px] gap-3 sm:grid-cols-3 md:grid-cols-4 md:auto-rows-[84px] lg:auto-rows-[92px]">
+              <div className="portfolio-grid" aria-label="Loading portfolio">
                 {Array.from({ length: 8 }).map((_, index) => (
-                  <div key={index} className={`animate-pulse rounded-[1.1rem] bg-white/5 ${bentoSpans[index % bentoSpans.length]}`} />
+                  <div key={index} className="aspect-[4/3] animate-pulse rounded-2xl bg-white/5" />
                 ))}
               </div>
             ) : mediaQuery.isError ? (
@@ -343,9 +286,10 @@ export default function Home() {
               </div>
             ) : filteredBentoItems.length > 0 ? (
               <InteractiveBentoGallery
+                key={filter}
                 mediaItems={filteredBentoItems}
-                title={filter === "All" ? "A living wall of recent work." : `${filter} stories in motion.`}
-                description="Scan, tap, and explore the work. The gallery keeps the portfolio tactile without losing the clean editorial feel."
+                title={filter === "All" ? "The complete collection" : filter}
+                description="A closer look at the people, places, and brands behind the work."
                 onItemOpen={openBentoMedia}
               />
             ) : (
@@ -358,7 +302,9 @@ export default function Home() {
           <section id="about" className="scroll-mt-24">
             <div className="grid gap-10 border-y border-white/10 py-10 lg:grid-cols-[0.74fr_1.26fr] lg:items-center">
               <div className="relative">
-                <img src={asset("about-portrait.png")} alt="Richard Juan" className="aspect-[4/5] w-full rounded-[1.15rem] object-cover grayscale-[10%]" />
+                <div className="aspect-[4/5] overflow-hidden rounded-[1.15rem]">
+                  <img data-parallax-image src={asset("about-portrait-1080w.webp")} alt="Richard Juan" loading="lazy" className="h-full w-full scale-110 object-cover grayscale-[10%]" />
+                </div>
                 <div className="absolute -bottom-5 left-5 border border-white/12 bg-[#080a0a]/88 px-5 py-4 backdrop-blur-xl">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-[#75b7bb]">Available in</p>
                   <p className="mt-1 text-sm font-semibold text-white">{settings.location}</p>
@@ -465,6 +411,7 @@ export default function Home() {
 
       <Footer />
       <MediaDetailModal items={modalItems} initialIndex={modalIndex} open={modalOpen} onClose={() => setModalOpen(false)} />
-    </div>
+    </ParallaxComponent>
+    </MotionConfig>
   );
 }

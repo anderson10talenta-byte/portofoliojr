@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Suspense, lazy, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { PublicMediaProtection } from "@/components/ui/public-media-protection";
 
 // Pages — Home is eager (public critical path)
 import Home from "@/pages/Home";
@@ -42,7 +43,7 @@ function Router() {
   return (
     <Switch>
       {/* Public Routes */}
-      <Route path="/" component={Home} />
+      <Route path={/^\/(?:work|services|about|process|contact|selected)?\/?$/} component={Home} />
       <Route path="/work/:id">
         <Suspense fallback={null}>
           <WorkDetail />
@@ -102,6 +103,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <PublicMediaProtection />
           <Router />
         </WouterRouter>
         <Toaster />
